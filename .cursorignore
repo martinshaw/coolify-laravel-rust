@@ -1,0 +1,7 @@
+**/node_modules/
+**/.env
+!**/.env.example
+example-app/app
+example-app/public/build/
+example-app/bootstrap/ssr/
+example-app/.vite/

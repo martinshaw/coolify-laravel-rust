@@ -1,0 +1,120 @@
+# Coolify: Build strategy = Docker Compose
+# Base Directory = /
+# Docker Compose Location = /coolify/docker-compose.yml
+#
+# Monorepo demo: set APP_PATH to example-app (see README).
+#
+# Domains (Coolify UI):
+#   - Service `app`, port 8000  → your public HTTPS site
+#   - Service `app`, port 8080  → Reverb (only when ENABLE_REVERB=true)
+#
+# Do not publish host `ports:` — Coolify proxy routes by domain + internal port.
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: coolify/Dockerfile
+      args:
+        APP_PATH: .
+        BUILD_SSR: ${BUILD_SSR:-false}
+        VITE_REVERB_APP_KEY: ${VITE_REVERB_APP_KEY:-}
+        VITE_REVERB_HOST: ${VITE_REVERB_HOST:-}
+        VITE_REVERB_PORT: ${VITE_REVERB_PORT:-443}
+        VITE_REVERB_SCHEME: ${VITE_REVERB_SCHEME:-https}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - app-storage:/app/storage
+    environment:
+      # Coolify magic URL for this service (port 8000)
+      SERVICE_URL_APP_8000:
+      SERVICE_FQDN_APP_8000:
+      # Optional second public hostname for Reverb (port 8080)
+      SERVICE_URL_APP_8080:
+      SERVICE_FQDN_APP_8080:
+
+      APP_NAME: ${APP_NAME:-Laravel}
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_KEY: ${APP_KEY}
+      APP_URL: ${APP_URL:-${SERVICE_URL_APP_8000}}
+
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8000
+
+      # Bundled Postgres. For an external DB, change this to ${DATABASE_URL} and set it in Coolify.
+      DATABASE_URL: postgres://${SERVICE_USER_POSTGRES}:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/${POSTGRES_DB:-laravel}
+
+      # Bundled Redis. For an external cache/queue, change this to ${REDIS_URL}.
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      REDIS_DB: ${REDIS_DB:-0}
+      REDIS_CACHE_DB: ${REDIS_CACHE_DB:-1}
+
+      # Prefer Redis in Coolify; fall back to database if you disable redis.
+      CACHE_STORE: ${CACHE_STORE:-redis}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-redis}
+      SESSION_DRIVER: ${SESSION_DRIVER:-database}
+
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+      ENABLE_QUEUE: ${ENABLE_QUEUE:-true}
+      ENABLE_SCHEDULER: ${ENABLE_SCHEDULER:-true}
+      ENABLE_REVERB: ${ENABLE_REVERB:-false}
+      INERTIA_SSR: ${INERTIA_SSR:-false}
+      INERTIA_SSR_URL: ${INERTIA_SSR_URL:-http://127.0.0.1:13714}
+
+      BROADCAST_CONNECTION: ${BROADCAST_CONNECTION:-log}
+      REVERB_APP_ID: ${REVERB_APP_ID:-}
+      REVERB_APP_KEY: ${REVERB_APP_KEY:-}
+      REVERB_APP_SECRET: ${REVERB_APP_SECRET:-}
+      REVERB_HOST: ${REVERB_HOST:-${SERVICE_FQDN_APP_8080}}
+      REVERB_PORT: ${REVERB_PORT:-443}
+      REVERB_SCHEME: ${REVERB_SCHEME:-https}
+      REVERB_SERVER_HOST: 0.0.0.0
+      REVERB_SERVER_PORT: 8080
+
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      FILESYSTEM_DISK: ${FILESYSTEM_DISK:-local}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+    # Coolify attaches proxy labels; keep the process listening on 0.0.0.0.
+
+  postgres:
+    image: postgres:17-alpine
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${SERVICE_USER_POSTGRES}
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      POSTGRES_DB: ${POSTGRES_DB:-laravel}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  app-storage:
+  postgres-data:
+  redis-data:

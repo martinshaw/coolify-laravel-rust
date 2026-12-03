@@ -1,0 +1,160 @@
+# Optional: one process per container (same image). Useful when you want to
+# scale queue workers independently in Coolify.
+#
+# Coolify: Base Directory = /
+# Docker Compose Location = /coolify/docker-compose.split.yml
+#
+# Monorepo demo: set APP_PATH to example-app (see README).
+#
+# Domains:
+#   - Service `web`, port 8000
+#   - Service `reverb`, port 8080
+#
+# Web runs migrations on boot when RUN_MIGRATIONS=true.
+
+x-app-build: &app-build
+  context: ..
+  dockerfile: coolify/Dockerfile
+  args:
+    APP_PATH: .
+    BUILD_SSR: ${BUILD_SSR:-false}
+    VITE_REVERB_APP_KEY: ${VITE_REVERB_APP_KEY:-}
+    VITE_REVERB_HOST: ${VITE_REVERB_HOST:-}
+    VITE_REVERB_PORT: ${VITE_REVERB_PORT:-443}
+    VITE_REVERB_SCHEME: ${VITE_REVERB_SCHEME:-https}
+
+x-app-env: &app-env
+  APP_NAME: ${APP_NAME:-Laravel}
+  APP_ENV: ${APP_ENV:-production}
+  APP_DEBUG: ${APP_DEBUG:-false}
+  APP_KEY: ${APP_KEY}
+  APP_URL: ${APP_URL:-${SERVICE_URL_WEB_8000}}
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  SERVER_HOST: 0.0.0.0
+  SERVER_PORT: 8000
+  DATABASE_URL: postgres://${SERVICE_USER_POSTGRES}:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/${POSTGRES_DB:-laravel}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+  REDIS_DB: ${REDIS_DB:-0}
+  REDIS_CACHE_DB: ${REDIS_CACHE_DB:-1}
+  CACHE_STORE: ${CACHE_STORE:-redis}
+  QUEUE_CONNECTION: ${QUEUE_CONNECTION:-redis}
+  SESSION_DRIVER: ${SESSION_DRIVER:-database}
+  INERTIA_SSR: ${INERTIA_SSR:-false}
+  INERTIA_SSR_URL: ${INERTIA_SSR_URL:-http://ssr:13714}
+  BROADCAST_CONNECTION: ${BROADCAST_CONNECTION:-log}
+  REVERB_APP_ID: ${REVERB_APP_ID:-}
+  REVERB_APP_KEY: ${REVERB_APP_KEY:-}
+  REVERB_APP_SECRET: ${REVERB_APP_SECRET:-}
+  REVERB_HOST: ${REVERB_HOST:-${SERVICE_FQDN_REVERB_8080}}
+  REVERB_PORT: ${REVERB_PORT:-443}
+  REVERB_SCHEME: ${REVERB_SCHEME:-https}
+  REVERB_SERVER_HOST: 0.0.0.0
+  REVERB_SERVER_PORT: 8080
+  MAIL_MAILER: ${MAIL_MAILER:-log}
+  FILESYSTEM_DISK: ${FILESYSTEM_DISK:-local}
+
+services:
+  web:
+    build: *app-build
+    entrypoint: ["/usr/bin/tini", "--"]
+    command:
+      - sh
+      - -lc
+      - |
+        if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then ./app migrate --force; fi
+        exec ./app serve
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - app-storage:/app/storage
+    environment:
+      <<: *app-env
+      SERVICE_URL_WEB_8000:
+      SERVICE_FQDN_WEB_8000:
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  queue:
+    build: *app-build
+    entrypoint: ["/usr/bin/tini", "--"]
+    command: ["/app/app", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - app-storage:/app/storage
+    environment:
+      <<: *app-env
+
+  scheduler:
+    build: *app-build
+    entrypoint: ["/usr/bin/tini", "--"]
+    command: ["/app/app", "schedule:work"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - app-storage:/app/storage
+    environment:
+      <<: *app-env
+
+  reverb:
+    build: *app-build
+    entrypoint: ["/usr/bin/tini", "--"]
+    command: ["/app/app", "reverb:start"]
+    volumes:
+      - app-storage:/app/storage
+    environment:
+      <<: *app-env
+      SERVICE_URL_REVERB_8080:
+      SERVICE_FQDN_REVERB_8080:
+
+  ssr:
+    build: *app-build
+    entrypoint: ["/usr/bin/tini", "--"]
+    command: ["node", "/app/bootstrap/ssr/app.js"]
+    environment:
+      <<: *app-env
+
+  postgres:
+    image: postgres:17-alpine
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${SERVICE_USER_POSTGRES}
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      POSTGRES_DB: ${POSTGRES_DB:-laravel}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  app-storage:
+  postgres-data:
+  redis-data:
