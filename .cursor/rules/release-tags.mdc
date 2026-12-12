@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Release tags ↔ Laravel for Rust version
 
-- GitHub release tags for this repo must match the `laravel-rust` version resolved for the demo app in `example-app/Cargo.lock` (e.g. `v0.1.5`).
+- GitHub release tags for this repo must match the `laravel-rust` version resolved for the demo app in `example-app/Cargo.lock` (e.g. `v0.3.0`).
 - When bumping Laravel for Rust, update `example-app/Cargo.toml` / `Cargo.lock` first, then tag/release with that same version string.
 - Do not invent independent semver for the Coolify packaging that diverges from the framework version the template targets.
 - Framework docs: https://laravel.com/rust

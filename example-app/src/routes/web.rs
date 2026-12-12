@@ -1,4 +1,3 @@
-use laravel::http::middleware::PreventRequestForgery;
 use laravel::prelude::*;
 use laravel::routing::resource;
 
@@ -16,7 +15,5 @@ pub fn routes(route: &mut Router) {
     route.get("/demos/queue", queue_demos::show);
     route.post("/demos/queue/runs", queue_runs::store);
 
-    route
-        .fallback(async || laravel::abort(404))
-        .without_middleware::<PreventRequestForgery>();
+    route.fallback(async || laravel::abort(404));
 }
