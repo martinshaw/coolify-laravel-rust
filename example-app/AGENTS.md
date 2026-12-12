@@ -2,7 +2,7 @@
 
 This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend.
 
-Framework reference: [https://laravel.com/rust](https://laravel.com/rust). Prefer the installed crate docs (via `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh`) over guessing from Laravel PHP or the Go Coolify sibling.
+Framework reference: [https://laravel.com/rust](https://laravel.com/rust). Prefer the installed crate docs (via `node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs`) over guessing from Laravel PHP or the Go Coolify sibling.
 
 ## Project Layout
 
@@ -47,3 +47,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.

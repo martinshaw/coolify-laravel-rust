@@ -5,7 +5,7 @@ description: Writes straightforward, high-signal tests for Laravel for Rust appl
 
 # Testing Laravel for Rust Applications
 
-Consult `<docs>/testing.md` (found via `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh`) and the `# Testing` section of any subsystem guide (`queues.md`, `mail.md`, `events.md`, `notifications.md`, `http-client.md`, `filesystem.md`) for exact assertion methods.
+Consult `<docs>/testing.md` (found via `node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs`) and the `# Testing` section of any subsystem guide (`queues.md`, `mail.md`, `events.md`, `notifications.md`, `http-client.md`, `filesystem.md`) for exact assertion methods.
 
 ## Core Testing Philosophy
 
@@ -32,7 +32,7 @@ Each test gets an isolated `Application` and (with `refresh_database()` in `src/
 ```rust
 use app::jobs::ProcessPost;
 use app::mail::PostPublished;
-use app::models::{Post, User};
+use app::models::User;
 use laravel::{mail, queue};
 use laravel::testing::prelude::*;
 
@@ -70,7 +70,7 @@ async fn users_can_create_a_post(app: Application) -> laravel::Result<()> {
 - Web / Inertia forms: `.form([("key", "value")])` (validation failures redirect back with session errors).
 - JSON APIs: `.json(json!({ ... }))` (sets `Accept: application/json`).
 - Auth: `.acting_as(&user)` for session auth; `.token("...")` for bearer tokens.
-- Inertia assertions: `.assert_inertia().component("Posts/Index").has("posts")` (see `docs/inertia.md#testing-pages`).
+- Inertia assertions: `.assert_inertia().component("Posts/Index").has("posts")` (see `<docs>/inertia.md#testing-pages`).
 - Database assertions: `app.assert_database_has`, `assert_database_missing`, `assert_database_count`, `assert_model_exists`, `assert_model_missing`, or query the model directly and use `assert_eq!`.
 
 ## 2. Database, Factories & Seeders
@@ -133,7 +133,7 @@ Available job outcome assertions: `assert_succeeded`, `assert_released`, `assert
 
 ### Scheduled Tasks & Domain Actions
 
-Never invoke `schedule:run` in tests. Instead, have your schedule dispatch a job or call a plain async function/service, and invoke that job (`app.job(...)`) or function directly inside a `#[laravel::test]` with `_app: Application` (or `app: Application` if you also use `app.travel(...)` or `app.resolve::<T>()`).
+Never invoke `schedule:run` in tests. Instead, have your schedule dispatch a job or call a plain async function/service, and invoke that job (`app.job(...)`) or function directly inside a `#[laravel::test]` with `_app: Application` (or `app: Application` if you call `app.job(...)`, `app.travel(...)`, or `app.resolve::<T>()`).
 
 ### Time-Dependent Behavior
 

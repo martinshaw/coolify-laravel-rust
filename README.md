@@ -7,7 +7,7 @@ Monorepo for [Coolify](https://coolify.io) packaging + a demo [Laravel for Rust]
 | [`coolify/`](coolify/) | **Reusable** Docker / Compose / supervisord template to host any Laravel for Rust site on Coolify |
 | [`example-app/`](example-app/) | Demo app used to develop and validate that template |
 
-**Releases:** tags match the targeted `laravel-rust` crate version in `example-app/Cargo.toml` / `Cargo.lock` (currently `0.1.5`).
+**Releases:** tags match the targeted `laravel-rust` crate version in `example-app/Cargo.toml` / `Cargo.lock` (currently `0.3.0`).
 
 Coolify should usually point at **your application’s GitHub repo** (after you copy `coolify/` into it), not at this monorepo. Use this repo to try the stack and to copy the template from.
 
