@@ -1,6 +1,6 @@
 # coolify-laravel-rust
 
-Monorepo for Coolify + Laravel for Rust.
+Monorepo for Coolify + Laravel Rust.
 
 - App work lives under `example-app/` — load skills from `example-app/.agents/skills/` and prefer `example-app/AGENTS.md`.
 - Coolify packaging lives under `coolify/` (Dockerfile, Compose, supervisord, deploy docs). Treat it as a **copy-out template** for other GitHub repos; document the flow in `coolify/README.md` and the root `README.md`.

@@ -1,6 +1,6 @@
 ---
 name: validation-and-input
-description: Validates request bodies, query strings, forms, uploads, and custom rules in Laravel for Rust. Use when defining input or query structs, validating requests, handling PATCH updates, or writing custom validation rules.
+description: Validates request bodies, query strings, forms, uploads, and custom rules in Laravel Rust. Use when defining input or query structs, validating requests, handling PATCH updates, or writing custom validation rules.
 ---
 
 # Validation & Typed Request Input

@@ -35,7 +35,7 @@ export default function Index() {
         <AppLayout>
             <PageHeader
                 title="Stack demos"
-                description="Explore Laravel for Rust pieces used to validate a Coolify template — CRUD, SSR, Reverb, and queues."
+                description="Explore Laravel Rust pieces used to validate a Coolify template — CRUD, SSR, Reverb, and queues."
             />
 
             <ul className="panel divide-y divide-[var(--color-line)] overflow-hidden">

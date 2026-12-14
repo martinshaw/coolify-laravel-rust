@@ -1,6 +1,6 @@
 # example-app
 
-Laravel for Rust demo app inside the `coolify-laravel-rust` monorepo. Public Posts/Stack demos built on [Laravel for Rust](https://laravel.com/rust) (beta) to validate a Coolify template and explore the framework: queues, broadcasting/WebSockets, Inertia navigation, optional SSR, events, listeners, and console commands.
+Laravel Rust demo app inside the `coolify-laravel-rust` monorepo. Public Posts/Stack demos built on [Laravel Rust](https://laravel.com/rust) (beta) to validate a Coolify template and explore the framework: queues, broadcasting/WebSockets, Inertia navigation, optional SSR, events, listeners, and console commands.
 
 Docs used while building: https://laravel.com/rust
 

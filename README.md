@@ -1,10 +1,10 @@
-# Coolify + Laravel for Rust
+# Coolify + Laravel Rust
 
-Monorepo for [Coolify](https://coolify.io) packaging + a demo [Laravel for Rust](https://laravel.com/rust) app.
+Monorepo for [Coolify](https://coolify.io) packaging + a demo [Laravel Rust](https://laravel.com/rust) app.
 
 | Path | Purpose |
 | --- | --- |
-| [`coolify/`](coolify/) | **Reusable** Docker / Compose / supervisord template to host any Laravel for Rust site on Coolify |
+| [`coolify/`](coolify/) | **Reusable** Docker / Compose / supervisord template to host any Laravel Rust site on Coolify |
 | [`example-app/`](example-app/) | Demo app used to develop and validate that template |
 
 **Releases:** tags match the targeted `laravel-rust` crate version in `example-app/Cargo.toml` / `Cargo.lock` (currently `0.3.0`).
@@ -13,7 +13,7 @@ Coolify should usually point at **your application’s GitHub repo** (after you 
 
 Framework reference: **[https://laravel.com/rust](https://laravel.com/rust)**.
 
-## Use `coolify/` on a separate Laravel for Rust repo
+## Use `coolify/` on a separate Laravel Rust repo
 
 Full steps: **[`coolify/README.md`](coolify/README.md#use-with-a-separate-github-repo)**.
 

@@ -36,7 +36,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <header className="border-b border-[var(--color-line)]/80 bg-white/70 backdrop-blur-md">
                 <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
                     <Link href="/" className="font-serif text-xl tracking-tight text-[var(--color-ink)]">
-                        {name ?? 'Laravel for Rust'}
+                        {name ?? 'Laravel Rust'}
                         <span className="ml-2 align-middle text-[0.65rem] font-sans font-medium tracking-[0.14em] text-[var(--color-accent)] uppercase">
                             beta
                         </span>
