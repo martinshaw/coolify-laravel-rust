@@ -1,12 +1,12 @@
-# Coolify + Laravel for Rust
+# Coolify + Laravel Rust
 
-Deploy packaging for [Laravel for Rust](https://laravel.com/rust) on [Coolify](https://coolify.io), inspired by Coolify’s [Laravel (PHP) guide](https://coolify.io/docs/applications/framework-examples/php/laravel).
+Deploy packaging for [Laravel Rust](https://laravel.com/rust) on [Coolify](https://coolify.io), inspired by Coolify’s [Laravel (PHP) guide](https://coolify.io/docs/applications/framework-examples/php/laravel).
 
-This directory is a **reusable template**. Copy it into any Laravel for Rust GitHub repo and point Coolify at **that** repo. The demo that validates the template lives in [`../example-app`](../example-app) inside this monorepo.
+This directory is a **reusable template**. Copy it into any Laravel Rust GitHub repo and point Coolify at **that** repo. The demo that validates the template lives in [`../example-app`](../example-app) inside this monorepo.
 
 | You want to… | Do this |
 | --- | --- |
-| Host your own Laravel for Rust site | [Use with a separate GitHub repo](#use-with-a-separate-github-repo) |
+| Host your own Laravel Rust site | [Use with a separate GitHub repo](#use-with-a-separate-github-repo) |
 | Validate packaging via `example-app` | [Deploy this monorepo](#deploy-this-monorepo-example-app) |
 
 ## What you get
@@ -44,7 +44,7 @@ The image normalizes the Cargo package binary to `/app/app` and ships `public/`,
 ```sh
 cp -R coolify /path/to/your-laravel-rust-repo/coolify
 cd /path/to/your-laravel-rust-repo
-git add coolify && git commit -m "Add Coolify Laravel for Rust deploy packaging" && git push
+git add coolify && git commit -m "Add Coolify Laravel Rust deploy packaging" && git push
 ```
 
 ### 2. Prepare the application
@@ -73,7 +73,7 @@ Two separate networking concerns often get mixed together. Only one of them is a
 
 ### Bind address (`SERVER_HOST`) — already handled
 
-Laravel for Rust’s HTTP server defaults to listening on loopback (`127.0.0.1`). Inside a Docker container that means **only processes in that container** can connect. Coolify’s reverse proxy runs in another container, so it would get a bad gateway.
+Laravel Rust’s HTTP server defaults to listening on loopback (`127.0.0.1`). Inside a Docker container that means **only processes in that container** can connect. Coolify’s reverse proxy runs in another container, so it would get a bad gateway.
 
 This template already sets:
 
@@ -86,7 +86,7 @@ in the Dockerfile and Compose files so the app accepts connections on all interf
 
 ### Trusted proxies — you add this in Rust
 
-Coolify terminates HTTPS and forwards HTTP to your app with `X-Forwarded-*` headers (original scheme, client IP, etc.). Laravel for Rust **ignores** those headers unless the request came through a proxy you list — otherwise any client could spoof them.
+Coolify terminates HTTPS and forwards HTTP to your app with `X-Forwarded-*` headers (original scheme, client IP, etc.). Laravel Rust **ignores** those headers unless the request came through a proxy you list — otherwise any client could spoof them.
 
 If you skip this:
 
@@ -107,7 +107,7 @@ If you skip this:
 })
 ```
 
-`example-app` already includes this. Copy the same into a standalone Laravel for Rust site before deploying behind Coolify.
+`example-app` already includes this. Copy the same into a standalone Laravel Rust site before deploying behind Coolify.
 
 ---
 

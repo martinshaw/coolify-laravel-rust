@@ -1,6 +1,6 @@
 ---
 name: auth-and-authorization
-description: Implements authentication, login flows, session/request guards, policies, and permission checks in Laravel for Rust. Use when working on login, registration, logout, protected routes, policies, email verification, password resets, or social login.
+description: Implements authentication, login flows, session/request guards, policies, and permission checks in Laravel Rust. Use when working on login, registration, logout, protected routes, policies, email verification, password resets, or social login.
 ---
 
 # Authentication & Authorization

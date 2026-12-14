@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# Production image for a Laravel for Rust application (Coolify-friendly).
+# Production image for a Laravel Rust application (Coolify-friendly).
 # Build context: repository root. Default APP_PATH=. (app at repo root).
 # This monorepo's demo lives under example-app/ — pass APP_PATH=example-app.
 #

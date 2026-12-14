@@ -1,9 +1,9 @@
 ---
 name: writing-laravel-rust-apps
-description: Builds and refactors Laravel for Rust application code using the installed framework's Markdown documentation, resource-oriented handlers, and idiomatic Laravel for Rust patterns. Use when adding features, routes, handlers, models, migrations, validation, jobs, mail, events, scheduling, or any backend application code.
+description: Builds and refactors Laravel Rust application code using the installed framework's Markdown documentation, resource-oriented handlers, and idiomatic Laravel Rust patterns. Use when adding features, routes, handlers, models, migrations, validation, jobs, mail, events, scheduling, or any backend application code.
 ---
 
-# Writing Laravel for Rust Applications
+# Writing Laravel Rust Applications
 
 ## 1. Consult the Installed Framework Docs
 

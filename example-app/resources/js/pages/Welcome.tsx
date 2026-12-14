@@ -29,7 +29,7 @@ export default function Welcome({ laravelVersion }: Props) {
                     <img
                         src={laravel}
                         alt="Laravel"
-                        title={`Laravel for Rust v${laravelVersion}`}
+                        title={`Laravel Rust v${laravelVersion}`}
                         className="h-6 w-auto opacity-65"
                     />
                     <a
