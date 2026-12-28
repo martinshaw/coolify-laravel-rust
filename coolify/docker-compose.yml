@@ -13,7 +13,7 @@
 services:
   app:
     build:
-      context: ..
+      context: .
       dockerfile: coolify/Dockerfile
       args:
         APP_PATH: .
